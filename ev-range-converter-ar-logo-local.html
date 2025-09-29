@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>محوّل معايير مدى السيارات الكهربائية</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #111827;
+    }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Tahoma, Arial, sans-serif; margin: 24px; line-height: 1.6; background: var(--bg); color: var(--text); }
+    .wrap { max-width: 900px; margin: auto; text-align: center; }
+    h1 { margin: 12px 0 6px; }
+    .desc { font-size: 1rem; color: var(--muted); margin-bottom: 10px; }
+    .logo img { max-width: 260px; height: auto; margin: 0 auto 18px; display:block; }
+    .card { background: white; border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin: 16px 0; text-align: right; }
+    label { display: block; margin: 12px 0 6px; font-weight: 700; }
+    select, input { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 1rem; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .muted { color: var(--muted); font-size: 0.95rem; }
+    .footer { font-size: 0.9rem; color: var(--muted); margin-top: 16px; text-align:right; }
+    .toolbar { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap: wrap; }
+    .unit-toggle { display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border:1px solid var(--border); border-radius:999px; background:#f8fafc; cursor:pointer; }
+    .unit-pill { padding:4px 10px; border-radius:999px; border:1px solid #e5e7eb; background:white; font-size:.9rem; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; border: 1px solid #e5e7eb; font-size: 0.85rem; }
+    @media (max-width: 700px) {
+      .grid-4 { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="logo">
+      <img src="logo.jpeg" alt="BYD العرب" />
+    </div>
+    <h1>محوّل معايير مدى السيارات الكهربائية</h1>
+    <p class="desc">محوّل معايير مدى السيارات الكهربائية من <strong>BYD العرب</strong>. يقارن بين WLTP و EPA و NEDC و CLTC. النتائج تقديرية للمقارنة.</p>
+
+    <div class="card">
+      <div class="toolbar" style="margin-bottom:8px;">
+        <div class="muted">الوحدة الحالية: <span id="unitLabel" class="unit-pill">كم</span></div>
+        <button id="toggleBtn" class="unit-toggle" type="button" aria-label="تبديل الوحدة">
+          <span>تحويل بين</span><strong>كم</strong><span>↔︎</span><strong>ميل</strong>
+        </button>
+      </div>
+      <div class="grid">
+        <div>
+          <label for="standard">المعيار المُدخل</label>
+          <select id="standard">
+            <option value="WLTP">WLTP</option>
+            <option value="EPA">EPA</option>
+            <option value="NEDC">NEDC</option>
+            <option value="CLTC">CLTC</option>
+          </select>
+        </div>
+        <div>
+          <label for="value" id="valueLabel">قيمة المدى (كم)</label>
+          <input id="value" type="number" min="0" step="1" value="700" />
+        </div>
+      </div>
+      <div style="margin-top:12px; display:flex; gap:8px; align-items:center; justify-content:center;">
+        <span class="badge">دقة تقديرية</span>
+        <span class="muted">المدى الواقعي يتأثر بالسرعة والحرارة والتكييف وأسلوب القيادة.</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <label id="resultsLabel">النتائج (كم):</label>
+      <div class="grid-4">
+        <div>
+          <label class="muted">WLTP</label>
+          <input id="out_wltp" type="text" readonly />
+        </div>
+        <div>
+          <label class="muted">EPA</label>
+          <input id="out_epa" type="text" readonly />
+        </div>
+        <div>
+          <label class="muted">NEDC</label>
+          <input id="out_nedc" type="text" readonly />
+        </div>
+        <div>
+          <label class="muted">CLTC</label>
+          <input id="out_cltc" type="text" readonly />
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="text-align:right;">
+      <h3 style="margin-top:0;">ما الفرق بين المعايير؟</h3>
+      <ul class="muted">
+        <li><strong>WLTP:</strong> معيار أوروبي حديث لقيادة مختلطة بسرعات وتوقفات متنوعة؛ أكثر واقعية من NEDC.</li>
+        <li><strong>EPA:</strong> معيار أمريكي محافظ يُعد الأقرب للاستخدام اليومي الواقعي.</li>
+        <li><strong>NEDC:</strong> معيار قديم يميل لإعطاء أرقام أعلى من الواقع.</li>
+        <li><strong>CLTC:</strong> معيار صيني لظروف مدينة/طرق مختلطة داخل الصين؛ نتائجه غالبًا أعلى.</li>
+      </ul>
+    </div>
+
+    <p class="footer">تنبيه: التحويلات تقريبية للمقارنة فقط، وقد تختلف حسب المواصفات والطقس والإطارات.</p>
+  </div>
+
+  <script>
+    // --- State ---
+    let unit = 'km'; // 'km' or 'mi'
+    const KM_TO_MI = 0.621371;
+    const MI_TO_KM = 1 / KM_TO_MI;
+
+    const standardEl = document.getElementById('standard');
+    const valueEl = document.getElementById('value');
+    const unitLabel = document.getElementById('unitLabel');
+    const valueLabel = document.getElementById('valueLabel');
+    const resultsLabel = document.getElementById('resultsLabel');
+    const toggleBtn = document.getElementById('toggleBtn');
+
+    const outWLTP = document.getElementById('out_wltp');
+    const outEPA  = document.getElementById('out_epa');
+    const outNEDC = document.getElementById('out_nedc');
+    const outCLTC = document.getElementById('out_cltc');
+
+    function round(n) { return Number.isFinite(n) ? Math.round(n) : ''; }
+
+    // Internal conversions use KM as the base
+    function toWLTPkm(from, val_km) {
+      const v = Number(val_km);
+      if (!Number.isFinite(v) || v < 0) return 0;
+      switch (from) {
+        case 'WLTP': return v;
+        case 'EPA':  return v * 1.168; // WLTP = EPA × 1.168
+        case 'NEDC': return v * 0.85;  // WLTP = NEDC × 0.85
+        case 'CLTC': return v * 0.82;  // WLTP = CLTC × 0.82
+        default: return v;
+      }
+    }
+
+    function fromWLTPkm(wltp_km) {
+      const epa_km  = wltp_km / 1.168;
+      const nedc_km = wltp_km / 0.85;
+      const cltc_km = wltp_km / 0.82;
+      return { wltp_km, epa_km, nedc_km, cltc_km };
+    }
+
+    function kmToCurrent(n_km) { return unit === 'km' ? n_km : n_km * KM_TO_MI; }
+    function currentToKm(n)   { return unit === 'km' ? n   : n * MI_TO_KM;    }
+
+    function update() {
+      const base = standardEl.value;
+      const inputVal = Number(valueEl.value);
+      const inputKm  = currentToKm(inputVal);
+
+      const wltpKm = toWLTPkm(base, inputKm);
+      const allKm  = fromWLTPkm(wltpKm);
+
+      outWLTP.value = round(kmToCurrent(allKm.wltp_km));
+      outEPA.value  = round(kmToCurrent(allKm.epa_km));
+      outNEDC.value = round(kmToCurrent(allKm.nedc_km));
+      outCLTC.value = round(kmToCurrent(allKm.cltc_km));
+
+      unitLabel.textContent = unit === 'km' ? 'كم' : 'ميل';
+      valueLabel.textContent = 'قيمة المدى (' + (unit === 'km' ? 'كم' : 'ميل') + ')';
+      resultsLabel.textContent = 'النتائج (' + (unit === 'km' ? 'كم' : 'ميل') + '):';
+    }
+
+    function toggleUnit() {
+      const currentVal = Number(valueEl.value);
+      if (Number.isFinite(currentVal)) {
+        valueEl.value = unit === 'km'
+          ? Math.round(currentVal * KM_TO_MI)
+          : Math.round(currentVal * MI_TO_KM);
+      }
+      unit = unit === 'km' ? 'mi' : 'km';
+      update();
+    }
+
+    standardEl.addEventListener('change', update);
+    valueEl.addEventListener('input', update);
+    toggleBtn.addEventListener('click', toggleUnit);
+
+    update();
+  </script>
+</body>
+</html>
